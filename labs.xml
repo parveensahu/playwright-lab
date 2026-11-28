@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Step 7 advanced labs. Run: mvn clean test -DsuiteXml=labs.xml -->
+<suite name="Labs Suite">
+  <test name="Advanced Labs">
+    <classes>
+      <class name="com.learn.qa.labs.advanced.StorageStateLab"/>
+      <class name="com.learn.qa.labs.advanced.NetworkInterceptionLab"/>
+      <class name="com.learn.qa.labs.advanced.WaitForNetworkLab"/>
+      <class name="com.learn.qa.labs.advanced.ApiTestingLab"/>
+      <class name="com.learn.qa.labs.advanced.FramesDialogsTabsLab"/>
+      <class name="com.learn.qa.labs.advanced.UploadDownloadLab"/>
+      <class name="com.learn.qa.labs.advanced.SoftAssertLab"/>
+      <class name="com.learn.qa.labs.advanced.VisualCheckLab"/>
+      <class name="com.learn.qa.labs.advanced.InspectorLab"/>
+    </classes>
+  </test>
+</suite>

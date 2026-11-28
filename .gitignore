@@ -3,6 +3,8 @@ target/
 
 # Generated test artifacts
 *.png
+# ...except approved visual baselines, which ARE source (Step 7, Lab 8)
+!src/test/resources/visual-baselines/*.png
 test-results/
 allure-results/
 allure-report/
