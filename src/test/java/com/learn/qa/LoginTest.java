@@ -1,10 +1,12 @@
 package com.learn.qa;
 
+import org.testng.annotations.*;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.AriaRole;
 
 import org.testng.annotations.Test;
 
@@ -20,14 +22,16 @@ public class LoginTest {
     BrowserContext browserContext;
     Page page;
     
-    @BeforeMethod
-    public void setUp(){
+    @BeforeMethod(alwaysRun = true)
+    @Parameters("browser")
+    public void setUp(@Optional("chromium") String browserName){
         playwright = Playwright.create();
         playwright.selectors().setTestIdAttribute("data-test");
         //headless unless you run: mvn test -Dheadless=false
         boolean headless = Boolean.parseBoolean(System.getProperty("headless","true"));
         browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(headless));
         browserContext = browser.newContext();
+        System.out.println("Running on: "+browserName);
         page = browserContext.newPage();
         page.navigate("https://www.saucedemo.com");
     }
@@ -47,6 +51,14 @@ public class LoginTest {
 
         assertThat(page).hasURL("https://www.saucedemo.com/inventory.html");
         assertThat(page.getByTestId("inventory-item")).hasCount(6);
+    } 
+
+    @Test(groups = {"regression"}, description = "Error show to locked out user")
+    public void lockedOutUserSeesError(){
+        page.getByPlaceholder("Username").fill("locked_out_user");
+        page.getByPlaceholder("Password").fill("secret_sauce");
+        page.getByTestId("login-button").click();
+        assertThat(page.getByRole(AriaRole.ALERT)).containsText("Epic sadface: Sorry, this user has been locked out.");
     } 
     
 }
