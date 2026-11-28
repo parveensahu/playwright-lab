@@ -1,4 +1,4 @@
-package com.learn.qa;
+package com.learn.qa.labs;
 
 import java.nio.file.Paths;
 

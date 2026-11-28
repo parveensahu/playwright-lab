@@ -1,4 +1,4 @@
-package com.learn.qa;
+package com.learn.qa.labs;
 
 import com.microsoft.playwright.*;
 
