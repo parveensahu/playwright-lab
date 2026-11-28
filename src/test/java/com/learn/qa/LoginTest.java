@@ -1,4 +1,5 @@
 package com.learn.qa;
+import com.learn.qa.config.ConfigReader;
 
 import org.testng.annotations.*;
 import com.microsoft.playwright.Browser;
@@ -8,12 +9,7 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.AriaRole;
 
-import org.testng.annotations.Test;
-
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
 
 public class LoginTest {
 
@@ -23,17 +19,24 @@ public class LoginTest {
     Page page;
     
     @BeforeMethod(alwaysRun = true)
-    @Parameters("browser")
-    public void setUp(@Optional("chromium") String browserName){
+    public void setUp(){
         playwright = Playwright.create();
         playwright.selectors().setTestIdAttribute("data-test");
-        //headless unless you run: mvn test -Dheadless=false
-        boolean headless = Boolean.parseBoolean(System.getProperty("headless","true"));
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(headless));
+        boolean headless = ConfigReader.getBoolean("headless");
+        String browserName = ConfigReader.get("browser").toLowerCase();
+        BrowserType browserType = switch (browserName) {
+            case "chromium" -> playwright.chromium();
+            case "firefox"  -> playwright.firefox();
+            case "webkit"   -> playwright.webkit();
+            default -> throw new IllegalArgumentException(
+                    "Unsupported browser: " + browserName + ". Use chromium, firefox or webkit");
+        };
+        browser = browserType.launch(new BrowserType.LaunchOptions().setHeadless(headless));
         browserContext = browser.newContext();
-        System.out.println("Running on: "+browserName);
         page = browserContext.newPage();
-        page.navigate("https://www.saucedemo.com");
+        ConfigReader.getInt("defaultTimeoutMs");
+        page.setDefaultTimeout(ConfigReader.getInt("defaultTimeoutMs"));
+        page.navigate(ConfigReader.get("baseUrl"));
     }
 
     @AfterMethod(alwaysRun = true)
