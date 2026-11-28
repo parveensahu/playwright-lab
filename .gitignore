@@ -1,0 +1,24 @@
+# Build output (Maven)
+target/
+
+# Generated test artifacts
+*.png
+test-results/
+allure-results/
+allure-report/
+playwright-report/
+
+# Secrets (needed from Step 13)
+.env
+*.env
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
