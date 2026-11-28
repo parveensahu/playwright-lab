@@ -1,0 +1,37 @@
+package com.learn.qa;
+
+import com.learn.qa.base.BaseTest;
+import com.learn.qa.pages.InventoryPage;
+import com.learn.qa.pages.LoginPage;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+public class InventoryTest extends BaseTest {
+
+    @Test(groups = {"regression"}, description = "Sorting by price low to high orders products by ascending price")
+    public void sortByPriceLowToHigh() {
+        InventoryPage inventory = new LoginPage(page()).login("standard_user", "secret_sauce");
+
+        List<Double> actual = inventory.sortBy("Price (low to high)").prices();
+
+        List<Double> expected = new ArrayList<>(actual);
+        Collections.sort(expected);
+        Assert.assertEquals(actual, expected, "Prices are not in ascending order");
+    }
+
+    @Test(groups = {"smoke"}, description = "Adding two products shows 2 on the cart badge")
+    public void addTwoItemsUpdatesCartBadge() {
+        InventoryPage inventory = new LoginPage(page()).login("standard_user", "secret_sauce");
+
+        inventory.addToCart("Sauce Labs Backpack")
+                 .addToCart("Sauce Labs Bike Light");
+
+        assertThat(inventory.cartBadge()).hasText("2");
+    }
+}

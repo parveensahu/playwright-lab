@@ -1,30 +1,31 @@
 package com.learn.qa;
+
 import com.learn.qa.base.BaseTest;
 import com.learn.qa.config.ConfigReader;
-
-import org.testng.annotations.*;
-import com.microsoft.playwright.options.AriaRole;
+import com.learn.qa.data.LoginData;
+import com.learn.qa.pages.InventoryPage;
+import com.learn.qa.pages.LoginPage;
+import org.testng.annotations.Test;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-public class LoginTest extends BaseTest{
+public class LoginTest extends BaseTest {
 
     @Test(groups = {"smoke"}, description = "Valid user lands on the product list")
-    public void validLoginShowsProducts(){
-        page().getByPlaceholder("Username").fill("standard_user");
-        page().getByPlaceholder("Password").fill("secret_sauce");
-        page().getByTestId("login-button").click();
+    public void validLoginShowsProducts() {
+        InventoryPage inventory = new LoginPage(page()).login("standard_user", "secret_sauce");
 
         assertThat(page()).hasURL(ConfigReader.get("baseUrl") + "/inventory.html");
-        assertThat(page().getByTestId("inventory-item")).hasCount(6);
-    } 
+        assertThat(inventory.items()).hasCount(6);
+    }
 
-    @Test(groups = {"regression"}, description = "Error show to locked out user")
-    public void lockedOutUserSeesError(){
-        page().getByPlaceholder("Username").fill("locked_out_user");
-        page().getByPlaceholder("Password").fill("secret_sauce");
-        page().getByTestId("login-button").click();
-        assertThat(page().getByRole(AriaRole.ALERT)).containsText("Epic sadface: Sorry, this user has been locked out.");
-    } 
-    
+    @Test(groups = {"regression"},
+          dataProvider = "invalidLogins", dataProviderClass = LoginData.class,
+          description = "Invalid credentials show the right error and stay on the login page")
+    public void invalidLoginShowsError(String testCase, String user, String pass, String expectedError) {
+        LoginPage loginPage = new LoginPage(page());
+        loginPage.login(user, pass);
+
+        assertThat(loginPage.errorMessage()).containsText(expectedError);
+    }
 }

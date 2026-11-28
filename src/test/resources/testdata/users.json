@@ -1,0 +1,40 @@
+{
+  "invalidLogins": [
+    {
+      "case": "locked out user",
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "expectedError": "Sorry, this user has been locked out"
+    },
+    {
+      "case": "empty username",
+      "username": "",
+      "password": "secret_sauce",
+      "expectedError": "Username is required"
+    },
+    {
+      "case": "empty password",
+      "username": "standard_user",
+      "password": "",
+      "expectedError": "Password is required"
+    },
+    {
+      "case": "both fields empty",
+      "username": "",
+      "password": "",
+      "expectedError": "Username is required"
+    },
+    {
+      "case": "wrong password",
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expectedError": "Username and password do not match any user in this service"
+    },
+    {
+      "case": "unknown user",
+      "username": "no_such_user",
+      "password": "secret_sauce",
+      "expectedError": "Username and password do not match any user in this service"
+    }
+  ]
+}

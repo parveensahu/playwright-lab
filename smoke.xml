@@ -10,6 +10,8 @@
             </groups>
             <classes>
                 <class name="com.learn.qa.LoginTest"/>
+                <class name="com.learn.qa.InventoryTest"/>
+                <class name="com.learn.qa.CheckoutTest"/>
             </classes>
         </test>
 </suite>

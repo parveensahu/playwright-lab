@@ -1,7 +1,7 @@
 package com.learn.qa.labs;
 
 import com.learn.qa.base.BaseTest;
-import com.microsoft.playwright.options.AriaRole;
+import com.learn.qa.pages.LoginPage;
 import org.testng.annotations.Test;
 
 import java.util.regex.Pattern;
@@ -37,15 +37,15 @@ public class ParallelTest extends BaseTest {
 
     @Test
     public void lockedOutUser() {
-        login("locked_out_user");
-        assertThat(page().getByRole(AriaRole.ALERT)).containsText("locked out");
+        LoginPage loginPage = login("locked_out_user");
+        assertThat(loginPage.errorMessage()).containsText("locked out");
     }
 
-    // Temporary helper. In Step 5 this becomes LoginPage.login(user, pass).
-    private void login(String user) {
+    // Logs the thread name so the parallel run is visible, then delegates to the page object.
+    private LoginPage login(String user) {
         System.out.println("[" + Thread.currentThread().getName() + "] login as " + user);
-        page().getByPlaceholder("Username").fill(user);
-        page().getByPlaceholder("Password").fill("secret_sauce");
-        page().getByTestId("login-button").click();
+        LoginPage loginPage = new LoginPage(page());
+        loginPage.login(user, "secret_sauce");
+        return loginPage;
     }
 }
