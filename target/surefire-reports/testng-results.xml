@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-28T22:41:35 IST" name="Full Suite" finished-at="2026-11-28T22:41:38 IST" duration-ms="3218">
+    <groups>
+      <group name="smoke">
+        <method signature="LoginTest.validLoginShowsProducts()[pri:0, instance:com.learn.qa.LoginTest@27c86f2d]" name="validLoginShowsProducts" class="com.learn.qa.LoginTest"/>
+      </group> <!-- smoke -->
+    </groups>
+    <test started-at="2026-11-28T22:41:35 IST" name="UI Tests" finished-at="2026-11-28T22:41:38 IST" duration-ms="3218">
+      <class name="com.learn.qa.LoginTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.learn.qa.LoginTest@27c86f2d]" started-at="2026-11-28T22:41:35 IST" name="setUp" finished-at="2026-11-28T22:41:38 IST" duration-ms="3013" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="validLoginShowsProducts()[pri:0, instance:com.learn.qa.LoginTest@27c86f2d]" started-at="2026-11-28T22:41:38 IST" name="validLoginShowsProducts" description="Valid user lands on the product list" finished-at="2026-11-28T22:41:38 IST" duration-ms="152" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validLoginShowsProducts -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.learn.qa.LoginTest@27c86f2d]" started-at="2026-11-28T22:41:38 IST" name="tearDown" finished-at="2026-11-28T22:41:38 IST" duration-ms="33" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.learn.qa.LoginTest -->
+    </test> <!-- UI Tests -->
+  </suite> <!-- Full Suite -->
+</testng-results>
