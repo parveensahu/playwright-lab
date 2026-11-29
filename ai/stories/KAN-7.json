@@ -1,0 +1,32 @@
+{
+  "key" : "KAN-7",
+  "summary" : "Checkout requires buyer details",
+  "description" : "As a shopper I must provide my details at checkout so that my order can be delivered.\nAcceptance criteria\nAC1: Given items in the cart, When I complete checkout with first name, last name and postal code, Then I see \"Thank you for your order!\".\nAC2: Given items in the cart, When I continue without a first name, Then I see \"First Name is required\".\nAC3: Given items in the cart, When I continue without a last name, Then I see \"Last Name is required\".\nAC4: Given items in the cart, When I continue without a postal code, Then I see \"Postal Code is required\".",
+  "acceptanceCriteria" : [ {
+    "id" : "AC1",
+    "title" : "",
+    "given" : "items in the cart",
+    "when" : "I complete checkout with first name, last name and postal code",
+    "then" : "I see \"Thank you for your order!\"."
+  }, {
+    "id" : "AC2",
+    "title" : "",
+    "given" : "items in the cart",
+    "when" : "I continue without a first name",
+    "then" : "I see \"First Name is required\"."
+  }, {
+    "id" : "AC3",
+    "title" : "",
+    "given" : "items in the cart",
+    "when" : "I continue without a last name",
+    "then" : "I see \"Last Name is required\"."
+  }, {
+    "id" : "AC4",
+    "title" : "",
+    "given" : "items in the cart",
+    "when" : "I continue without a postal code",
+    "then" : "I see \"Postal Code is required\"."
+  } ],
+  "linkedIssues" : [ ],
+  "fetchedAt" : "2026-11-29T18:07:44.019706Z"
+}

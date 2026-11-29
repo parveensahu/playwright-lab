@@ -14,7 +14,10 @@ developers' time and destroys trust in automation; a missed one lets a bug ship.
 2. The latest `ai/runs/<YYYY-MM-DD>/results.json` (contract in `ai/README.md`): use entries whose
    `story` is the key and `status` is FAILED. Each has `errorType`, `error`, `screenshot`, `trace`.
 3. `ai/testcases/<KEY>.md` (what was expected, and any "Gate 1 decisions") and `ai/stories/<KEY>.json`.
-4. The test source for each failing method (find it via `@TestCaseId`).
+4. The test source for each failing method (find it via `@TestCaseId`). To see which page objects and
+   methods a failing test depends on (useful to tell TEST_BUG from PRODUCT_BUG), use the knowledge
+   graph: `graphify explain <node id>` / `graphify path "<Test>" "<PageObject>"`.
+5. Past defects for the same feature: `ai/defects/*.md` (avoid drafting a bug that was already drafted or filed).
 
 ## Triage each failure
 
@@ -65,4 +68,4 @@ Reply with the summary table and your confidence in each classification.
 
 - Never create, edit or comment on Jira issues, and never set Status to anything but DRAFT.
 - Never edit tests, page objects or test cases, even to "fix" a TEST_BUG: describe the fix instead.
-- Never use Bash for anything except `mvn` reruns, `unzip`, `grep`, `head` and `ls`.
+- Never use Bash for anything except `mvn` reruns, `graphify query|explain|path`, `unzip`, `grep`, `head` and `ls`.

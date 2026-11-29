@@ -1,0 +1,26 @@
+{
+  "key" : "KAN-6",
+  "summary" : "Cart badge reflects item count",
+  "description" : "As a shopper I can see how many items are in my cart at a glance.\nAcceptance criteria\nAC1: Given an empty cart, When I view the products page, Then no cart badge is shown.\nAC2: Given I add N products, When I look at the cart icon, Then the badge shows N.\nAC3: Given items in the cart, When I remove one, Then the badge decreases by 1.",
+  "acceptanceCriteria" : [ {
+    "id" : "AC1",
+    "title" : "",
+    "given" : "an empty cart",
+    "when" : "I view the products page",
+    "then" : "no cart badge is shown."
+  }, {
+    "id" : "AC2",
+    "title" : "",
+    "given" : "I add N products",
+    "when" : "I look at the cart icon",
+    "then" : "the badge shows N."
+  }, {
+    "id" : "AC3",
+    "title" : "",
+    "given" : "items in the cart",
+    "when" : "I remove one",
+    "then" : "the badge decreases by 1."
+  } ],
+  "linkedIssues" : [ ],
+  "fetchedAt" : "2026-11-29T18:07:42.024384Z"
+}

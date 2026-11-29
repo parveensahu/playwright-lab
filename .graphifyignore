@@ -1,0 +1,8 @@
+# graphify also honours .gitignore (target/, .env, *.png, IDE folders are already excluded).
+# Extra exclusions: run output and eval answer keys are data, not knowledge about the framework.
+ai/runs/
+ai/evals/runs/
+ai/evals/*/golden.json
+graphify-out/
+first.png
+.allure/

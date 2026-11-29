@@ -1,0 +1,50 @@
+{
+  "story": "KAN-7",
+  "note": "DRAFT written by Claude on 2026-11-29. A human QA must review and own this file: the golden set is the expert's judgement, and evals are only as good as it is.",
+  "how": "A check is recalled when at least one designed test case lists the AC and its Expected column matches mustMatch (Python regex, case-insensitive).",
+  "checks": [
+    {
+      "id": "G1",
+      "ac": "AC1",
+      "type": "Positive",
+      "mustMatch": "thank you for your order",
+      "why": "The exact confirmation text proves the purchase completed"
+    },
+    {
+      "id": "G2",
+      "ac": "AC2",
+      "type": "Negative",
+      "mustMatch": "first name is required",
+      "why": "Exact error text for a missing first name"
+    },
+    {
+      "id": "G3",
+      "ac": "AC3",
+      "type": "Negative",
+      "mustMatch": "last name is required",
+      "why": "Exact error text for a missing last name"
+    },
+    {
+      "id": "G4",
+      "ac": "AC4",
+      "type": "Negative",
+      "mustMatch": "postal code is required",
+      "why": "Exact error text for a missing postal code"
+    },
+    {
+      "id": "G5",
+      "ac": "AC2",
+      "type": "Boundary",
+      "mustMatch": "(all|every|three|3).{0,30}(empty|blank).*first name is required",
+      "why": "All fields empty: the FIRST missing field's error is shown"
+    },
+    {
+      "id": "G6",
+      "ac": "AC1",
+      "type": "State",
+      "mustMatch": "(cart|badge).{0,60}(empty|no badge|cleared|disappear|not shown)",
+      "why": "After the order the cart is emptied (badge gone)"
+    }
+  ],
+  "version": 1
+}

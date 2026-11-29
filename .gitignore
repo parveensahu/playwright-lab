@@ -24,3 +24,12 @@ playwright-report/
 
 # Logs
 *.log
+# Allure command-line tool downloaded by allure-maven (mvn allure:report / allure:serve)
+.allure/
+
+# graphify (Step 17): cache and build state are machine-local
+graphify-out/cache/
+graphify-out/.graphify_*
+
+# Python bytecode
+__pycache__/

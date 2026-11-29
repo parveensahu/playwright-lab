@@ -1,0 +1,53 @@
+{
+  "story": "KAN-5",
+  "note": "DRAFT written by Claude on 2026-11-29. A human QA must review and own this file: the golden set is the expert's judgement, and evals are only as good as it is.",
+  "how": "A check is recalled when at least one designed test case lists the AC and its Expected column matches mustMatch (Python regex, case-insensitive).",
+  "checks": [
+    {
+      "id": "G1",
+      "ac": "AC1",
+      "type": "Positive",
+      "mustMatch": "7\\.99.*9\\.99.*15\\.99.*29\\.99.*49\\.99",
+      "why": "Low-to-high: the Expected states the full ascending price ORDER, not just the words"
+    },
+    {
+      "id": "G2",
+      "ac": "AC2",
+      "type": "Positive",
+      "mustMatch": "49\\.99.*29\\.99.*15\\.99.*9\\.99.*7\\.99",
+      "why": "High-to-low: the Expected states the full descending price ORDER"
+    },
+    {
+      "id": "G3",
+      "ac": "AC1",
+      "type": "Positive",
+      "mustMatch": "onesie",
+      "why": "The cheapest product (Onesie) must be named, not just prices"
+    },
+    {
+      "id": "G4",
+      "ac": "AC2",
+      "type": "Positive",
+      "mustMatch": "fleece jacket",
+      "why": "The most expensive product (Fleece Jacket) must be named"
+    },
+    {
+      "id": "G5",
+      "ac": "AC1",
+      "type": "Boundary",
+      "mustMatch": "15\\.99.*(either|any|tie|same price|adjacent|next to)",
+      "why": "Two products share $15.99: the case must say how a tie is judged"
+    },
+    {
+      "id": "G6",
+      "ac": "AC1",
+      "type": "State",
+      "mustMatch": "(?=.*7\\.99.*49\\.99)(?=.*49\\.99.*7\\.99)",
+      "why": "Switching sorts re-orders the list: the Expected states BOTH the ascending and the descending order"
+    }
+  ],
+  "version": 2,
+  "changelog": [
+    "v2 2026-11-30: G6 matched wording instead of meaning; rewritten to check the actual order/count change"
+  ]
+}

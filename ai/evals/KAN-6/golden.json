@@ -1,0 +1,53 @@
+{
+  "story": "KAN-6",
+  "note": "DRAFT written by Claude on 2026-11-29. A human QA must review and own this file: the golden set is the expert's judgement, and evals are only as good as it is.",
+  "how": "A check is recalled when at least one designed test case lists the AC and its Expected column matches mustMatch (Python regex, case-insensitive).",
+  "checks": [
+    {
+      "id": "G1",
+      "ac": "AC1",
+      "type": "Positive",
+      "mustMatch": "(no|not|without).{0,30}badge|badge.{0,40}(not (shown|displayed|visible|present)|hidden|absent)",
+      "why": "An empty cart shows no badge at all (not 0)"
+    },
+    {
+      "id": "G2",
+      "ac": "AC2",
+      "type": "Positive",
+      "mustMatch": "badge.{0,60}\\b1\\b|\\b1\\b.{0,40}badge",
+      "why": "Adding one product shows 1"
+    },
+    {
+      "id": "G3",
+      "ac": "AC2",
+      "type": "Boundary",
+      "mustMatch": "badge.{0,60}\\b6\\b|\\b6\\b.{0,40}badge",
+      "why": "Adding all 6 products: the maximum the catalogue allows"
+    },
+    {
+      "id": "G4",
+      "ac": "AC3",
+      "type": "Positive",
+      "mustMatch": "\\b([2-6])\\b\\D{0,15}\\bto\\b\\D{0,5}\\b[1-5]\\b|decrease|drops? (by )?(1|one)|goes down|one less",
+      "why": "Removing one product decreases the count by exactly 1 (e.g. '3' to '2')"
+    },
+    {
+      "id": "G5",
+      "ac": "AC3",
+      "type": "Boundary",
+      "mustMatch": "disappear|no (longer )?(badge|shown|visible)|not (shown|displayed|visible)|hidden|removed",
+      "why": "Removing the LAST product makes the badge disappear (1 to none, not 0)"
+    },
+    {
+      "id": "G6",
+      "ac": "AC3",
+      "type": "State",
+      "mustMatch": "cart page|your cart|from the cart|cart\\.html",
+      "why": "Removing from the cart page also updates the badge"
+    }
+  ],
+  "version": 2,
+  "changelog": [
+    "v2 2026-11-30: G4 matched wording instead of meaning; rewritten to check the actual order/count change"
+  ]
+}

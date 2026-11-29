@@ -50,9 +50,18 @@ Useful SauceDemo facts (verify against the story, do not contradict it):
 
 Reply with the file path, the number of cases per AC, and any AC you could not cover and why.
 
+## EVAL MODE (only when the task says "EVAL MODE")
+
+Used to measure this prompt (Step 16). Read the story from `ai/evals/<KEY>/story.json` instead of
+`ai/stories/`, treat it as if NO tests are automated yet and no review exists (ignore `src/test/java`,
+`ai/testcases/` and `ai/reviews/`), and write your output ONLY to `ai/evals/<KEY>/output.md`.
+Everything else (design method, format, rules) is exactly the same as a normal run. Do not read
+`ai/evals/<KEY>/golden.json` or any `runs/` file: they are the answer key.
+
 ## Never
 
 - Never invent requirements that are not in the story. If something is ambiguous, write the
   assumption in Coverage notes instead of silently choosing.
 - Never renumber or repurpose an existing automated test case ID.
-- Never edit any file except `ai/testcases/<KEY>.md`. Never touch Java code or Jira.
+- Never edit any file except `ai/testcases/<KEY>.md` (or, in EVAL MODE, `ai/evals/<KEY>/output.md`).
+  Never touch Java code or Jira.

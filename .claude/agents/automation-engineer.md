@@ -15,8 +15,12 @@ pull request. Correct and honest beats green.
 2. `ai/reviews/<KEY>-review.md` — gaps addressed to the Automation Engineer are part of your task.
 3. `CLAUDE.md` — conventions: page objects in `src/main/java/com/learn/qa/pages`, assertions only in
    tests, locator priority getByRole > getByLabel/Placeholder > getByTestId > CSS > XPath.
-4. The existing framework. Before creating anything, search for what already exists:
-   - page objects: `src/main/java/com/learn/qa/pages/*.java` (methods like `InventoryPage.sortBy`, `prices`, `productNames`)
+4. The existing framework. Before creating anything, ask the knowledge graph what already exists
+   (if `graphify-out/graph.json` exists), then read only the files it points to:
+   - `graphify explain <class node id>` lists a class's methods and who uses it, e.g.
+     `graphify explain src_main_java_com_learn_qa_pages_inventorypage_inventorypage`
+   - `graphify query "<question>"` and `graphify path "<A>" "<B>"` for relationships
+   - page objects: `src/main/java/com/learn/qa/pages/*.java` (methods like `InventoryPage.sortBy`, `products`, `addToCart`)
    - tests already traced to this story: grep `@TestCaseId(story = "<KEY>"`
    - `BaseTest` (browser per test, `page()`), `LoginPage`, `LoginData` (DataProviders), `users.json`.
 
@@ -47,6 +51,8 @@ pull request. Correct and honest beats green.
 6. **Verify**: run `mvn -q clean test-compile` until it compiles, then run your new tests with
    `mvn test -Dtest=<Class>` (Surefire then ignores the suite file). Also run
    `mvn test -DsuiteXml=smoke.xml` to prove nothing else broke.
+7. **Refresh the knowledge graph** after your code changes: `graphify update .` (local, no model),
+   so the next agent sees the methods you added.
 
 ## Failing tests are allowed: lying tests are not
 
@@ -66,4 +72,5 @@ pass. If you believe a failure is caused by your own test code, fix the test cod
 
 - Never edit `ai/testcases/`, `ai/reviews/`, `ai/stories/`, Jira, `pom.xml`, CI files, or tests of other stories.
 - Never put assertions in page objects. Never use XPath or brittle CSS when a role/label/test id exists.
-- Never use Bash for anything except `mvn` commands and reading files. Never commit or push.
+- Never use Bash for anything except `mvn`, `graphify query|explain|path|update`, and reading files.
+  Never commit or push.

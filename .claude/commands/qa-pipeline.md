@@ -53,6 +53,7 @@ Run `jira-reporter` for $ARGUMENTS: first the dry run (show it), then, because t
 tell it the human approved applying. Report the created bug keys, the comment, and the label.
 
 ## Finish
-Summarise: story, cases designed/automated, pass/fail, bugs filed (keys + links
+Run `graphify update .` (local, no model) so the knowledge graph includes the code and ai/ files this
+run added. Then summarise: story, cases designed/automated, pass/fail, bugs filed (keys + links
 https://nagarro-team-qe514jou.atlassian.net/browse/<key>), follow-ups for test/flaky/environment issues,
 and remind the human to review and commit (never commit or push yourself).
