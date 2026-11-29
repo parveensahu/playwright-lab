@@ -20,8 +20,8 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Feature("Inventory")
 public class InventoryTest extends BaseTest {
 
-    @TestCaseId(story = "SCRUM-2", testCase = "TC-SCRUM-2-01")
-    @Issue("SCRUM-2")
+    @TestCaseId(story = "KAN-5", testCase = "TC-KAN-5-01")
+    @Issue("KAN-5")
     @Severity(SeverityLevel.NORMAL)
     @Test(groups = {"regression"}, description = "Sorting by price low to high orders products by ascending price")
     public void sortByPriceLowToHigh() {
@@ -34,8 +34,8 @@ public class InventoryTest extends BaseTest {
         Assert.assertEquals(actual, expected, "Prices are not in ascending order");
     }
 
-    @TestCaseId(story = "SCRUM-3", testCase = "TC-SCRUM-3-01")
-    @Issue("SCRUM-3")
+    @TestCaseId(story = "KAN-6", testCase = "TC-KAN-6-01")
+    @Issue("KAN-6")
     @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"smoke"}, description = "Adding two products shows 2 on the cart badge")
     public void addTwoItemsUpdatesCartBadge() {

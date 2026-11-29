@@ -16,8 +16,8 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Feature("Checkout")
 public class CheckoutTest extends BaseTest {
 
-    @TestCaseId(story = "SCRUM-4", testCase = "TC-SCRUM-4-01")
-    @Issue("SCRUM-4")
+    @TestCaseId(story = "KAN-7", testCase = "TC-KAN-7-01")
+    @Issue("KAN-7")
     @Severity(SeverityLevel.BLOCKER)
     @Test(groups = {"smoke"}, description = "Standard user buys two products end to end")
     public void endToEndPurchase() {
@@ -39,8 +39,8 @@ public class CheckoutTest extends BaseTest {
         assertThat(complete.cartBadge()).isHidden();
     }
 
-    @TestCaseId(story = "SCRUM-4", testCase = "TC-SCRUM-4-02")
-    @Issue("SCRUM-4")
+    @TestCaseId(story = "KAN-7", testCase = "TC-KAN-7-02")
+    @Issue("KAN-7")
     @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"regression"}, description = "Checkout requires a first name")
     public void checkoutRequiresFirstName() {

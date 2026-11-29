@@ -11,16 +11,16 @@ import java.lang.annotation.Target;
  * Read at runtime by ResultsJsonListener and written to target/results/results.json,
  * which is the contract the Part B agents consume.
  *
- * Example: @TestCaseId(story = "SCRUM-4", testCase = "TC-SCRUM-4-01")
+ * Example: @TestCaseId(story = "KAN-7", testCase = "TC-KAN-7-01")
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)   // keep it in the compiled class so listeners can read it via reflection
 @Target(ElementType.METHOD)           // only allowed on methods
 public @interface TestCaseId {
 
-    /** Jira story key, e.g. "SCRUM-4". */
+    /** Jira story key, e.g. "KAN-7". */
     String story();
 
-    /** Test case id within that story, e.g. "TC-SCRUM-4-01". */
+    /** Test case id within that story, e.g. "TC-KAN-7-01". */
     String testCase();
 }

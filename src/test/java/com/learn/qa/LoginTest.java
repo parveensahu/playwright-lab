@@ -17,8 +17,8 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Feature("Login")
 public class LoginTest extends BaseTest {
 
-    @TestCaseId(story = "SCRUM-1", testCase = "TC-SCRUM-1-01")
-    @Issue("SCRUM-1")
+    @TestCaseId(story = "KAN-4", testCase = "TC-KAN-4-01")
+    @Issue("KAN-4")
     @Severity(SeverityLevel.BLOCKER)
     @Test(groups = {"smoke"}, description = "Valid user lands on the product list")
     public void validLoginShowsProducts() {
@@ -28,8 +28,8 @@ public class LoginTest extends BaseTest {
         assertThat(inventory.items()).hasCount(6);
     }
 
-    @TestCaseId(story = "SCRUM-1", testCase = "TC-SCRUM-1-02")
-    @Issue("SCRUM-1")
+    @TestCaseId(story = "KAN-4", testCase = "TC-KAN-4-02")
+    @Issue("KAN-4")
     @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"regression"},
           dataProvider = "invalidLogins", dataProviderClass = LoginData.class,
