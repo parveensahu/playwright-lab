@@ -4,12 +4,19 @@ import com.learn.qa.base.BaseTest;
 import com.learn.qa.pages.CheckoutCompletePage;
 import com.learn.qa.pages.CheckoutOverviewPage;
 import com.learn.qa.pages.LoginPage;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.annotations.Test;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
+@Feature("Checkout")
 public class CheckoutTest extends BaseTest {
 
+    @Issue("SCRUM-4")
+    @Severity(SeverityLevel.BLOCKER)
     @Test(groups = {"smoke"}, description = "Standard user buys two products end to end")
     public void endToEndPurchase() {
         CheckoutOverviewPage overview = new LoginPage(page())
@@ -30,6 +37,8 @@ public class CheckoutTest extends BaseTest {
         assertThat(complete.cartBadge()).isHidden();
     }
 
+    @Issue("SCRUM-4")
+    @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"regression"}, description = "Checkout requires a first name")
     public void checkoutRequiresFirstName() {
         var info = new LoginPage(page())

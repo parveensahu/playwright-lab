@@ -16,6 +16,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
     <suiteXml>testng.xml</suiteXml>
+    <allure.version>2.29.1</allure.version>
   </properties>
 
   <dependencies>
@@ -35,6 +36,13 @@
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>2.18.2</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Allure reporting: auto-registers a TestNG listener that writes target/allure-results -->
+    <dependency>
+      <groupId>io.qameta.allure</groupId>
+      <artifactId>allure-testng</artifactId>
+      <version>${allure.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -84,15 +92,27 @@
       </plugins>
     </pluginManagement>
     <plugins>
-     <plugin>
-  <artifactId>maven-surefire-plugin</artifactId>
-  <version>3.5.2</version>
-  <configuration>
-    <suiteXmlFiles>
-      <suiteXmlFile>${suiteXml}</suiteXmlFile>
-    </suiteXmlFiles>
-  </configuration>
-</plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+        <configuration>
+          <suiteXmlFiles>
+            <suiteXmlFile>${suiteXml}</suiteXmlFile>
+          </suiteXmlFiles>
+        </configuration>
+      </plugin>
+      <!-- Builds/serves the Allure HTML report; downloads the Allure CLI itself (no install needed).
+           mvn allure:serve   -> opens the report in a browser
+           mvn allure:report  -> writes target/site/allure-maven-plugin/index.html -->
+      <plugin>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-maven</artifactId>
+        <version>2.15.2</version>
+        <configuration>
+          <reportVersion>2.32.0</reportVersion>
+          <resultsDirectory>allure-results</resultsDirectory>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 </project>
