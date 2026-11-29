@@ -1,0 +1,20 @@
+{
+  "key" : "KAN-5",
+  "summary" : "Sort products by price",
+  "description" : "As a shopper I can sort products by price so that I can find affordable items quickly.\nAcceptance criteria\nAC1: Given I am on the products page, When I sort by \"Price (low to high)\", Then products are shown in ascending price order.\nAC2: Given I am on the products page, When I sort by \"Price (high to low)\", Then products are shown in descending price order.",
+  "acceptanceCriteria" : [ {
+    "id" : "AC1",
+    "title" : "",
+    "given" : "I am on the products page",
+    "when" : "I sort by \"Price (low to high)\"",
+    "then" : "products are shown in ascending price order."
+  }, {
+    "id" : "AC2",
+    "title" : "",
+    "given" : "I am on the products page",
+    "when" : "I sort by \"Price (high to low)\"",
+    "then" : "products are shown in descending price order."
+  } ],
+  "linkedIssues" : [ ],
+  "fetchedAt" : "2026-11-29T16:36:38.355014Z"
+}

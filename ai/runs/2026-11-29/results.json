@@ -1,0 +1,54 @@
+{
+  "schemaVersion" : 1,
+  "generatedAt" : "2026-11-29T17:11:59.883593Z",
+  "suite" : "Smoke Suite",
+  "browser" : "chromium",
+  "baseUrl" : "https://www.saucedemo.com",
+  "summary" : {
+    "total" : 3,
+    "passed" : 3,
+    "failed" : 0,
+    "skipped" : 0,
+    "untraced" : 0
+  },
+  "results" : [ {
+    "story" : "KAN-7",
+    "testCase" : "TC-KAN-7-01",
+    "method" : "CheckoutTest.endToEndPurchase",
+    "description" : "Standard user buys two products end to end",
+    "dataRow" : null,
+    "groups" : [ "smoke" ],
+    "status" : "PASSED",
+    "durationMs" : 5615,
+    "errorType" : null,
+    "error" : null,
+    "screenshot" : null,
+    "trace" : null
+  }, {
+    "story" : "KAN-6",
+    "testCase" : "TC-KAN-6-01",
+    "method" : "InventoryTest.addTwoItemsUpdatesCartBadge",
+    "description" : "Adding two products shows 2 on the cart badge",
+    "dataRow" : null,
+    "groups" : [ "smoke" ],
+    "status" : "PASSED",
+    "durationMs" : 196,
+    "errorType" : null,
+    "error" : null,
+    "screenshot" : null,
+    "trace" : null
+  }, {
+    "story" : "KAN-4",
+    "testCase" : "TC-KAN-4-01",
+    "method" : "LoginTest.validLoginShowsProducts",
+    "description" : "Valid user lands on the product list",
+    "dataRow" : null,
+    "groups" : [ "smoke" ],
+    "status" : "PASSED",
+    "durationMs" : 5225,
+    "errorType" : null,
+    "error" : null,
+    "screenshot" : null,
+    "trace" : null
+  } ]
+}

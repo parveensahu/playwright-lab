@@ -31,12 +31,11 @@
       <version>7.11.0</version>
       <scope>test</scope>
     </dependency>
-    <!-- Reads test data (src/test/resources/testdata/*.json); only tests need it -->
+    <!-- JSON: test data (Step 6) and, since Step 14, the agent code in src/main -> compile scope -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>2.18.2</version>
-      <scope>test</scope>
     </dependency>
     <!-- Allure reporting: auto-registers a TestNG listener that writes target/allure-results -->
     <dependency>

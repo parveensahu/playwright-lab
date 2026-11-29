@@ -13,14 +13,25 @@ public class InventoryPage extends BasePage {
     private final Locator itemNames;
     private final Locator itemPrices;
     private final Locator sortDropdown;
+    private final Locator activeSortLabel;
+
+    /** One product card as shown on screen: its name and its price text (e.g. "$7.99"), read from the same card. */
+    public record Product(String name, String price) { }
 
     public InventoryPage(Page page) {
         super(page);
         this.items = page.getByTestId("inventory-item");
         this.itemNames = page.getByTestId("inventory-item-name");
         this.itemPrices = page.getByTestId("inventory-item-price");
-        // A <select> has role "combobox", but SauceDemo gives it no accessible name, so use its test id.
-        this.sortDropdown = page.getByTestId("product-sort-container");
+        // The <select> is a combobox with the accessible name "Sort products" (checked on the live page).
+        this.sortDropdown = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Sort products"));
+        // The visible text of the active sort ("Price (low to high)"). A plain <span> with no role or name.
+        this.activeSortLabel = page.getByTestId("active-option");
+    }
+
+    /** The label showing the active sort option. A Locator, so tests can use retrying assertions. */
+    public Locator activeSortLabel() {
+        return activeSortLabel;
     }
 
     /** All product cards. A Locator, so tests can assert e.g. hasCount(6). */
@@ -49,6 +60,19 @@ public class InventoryPage extends BasePage {
     public List<String> productNames() {
         items.first().waitFor();   // allTextContents() does not wait, so make sure the list has rendered
         return itemNames.allTextContents();
+    }
+
+    /**
+     * Every product card in on-screen order, with name and price read from the SAME card,
+     * so a bug that moves prices without their names is visible. Data for the test to compare.
+     */
+    public List<Product> products() {
+        items.first().waitFor();   // all() does not wait, so make sure the list has rendered
+        return items.all().stream()
+                .map(card -> new Product(
+                        card.getByTestId("inventory-item-name").textContent().trim(),
+                        card.getByTestId("inventory-item-price").textContent().trim()))
+                .toList();
     }
 
     /** Prices in on-screen order, e.g. "$29.99" -> 29.99. */

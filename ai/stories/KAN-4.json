@@ -1,0 +1,80 @@
+{
+  "key" : "KAN-4",
+  "summary" : "Implement secure login functionality for registered users on the SauceDemo application",
+  "description" : "Story\nAs a registered user,\nI want to log in to the SauceDemo application using my valid credentials,\nSo that I can securely access the inventory page, browse products, and perform shopping-related activities.\nBusiness Requirement\nThe SauceDemo application shall provide a secure authentication mechanism that validates user credentials before granting access to the application.\nThe login functionality must:\nAuthenticate users against the existing user database.\nAllow access only to authorized users.\nDisplay appropriate validation messages for invalid login attempts.\nPrevent unauthorized access to protected pages.\nSupport all predefined user types available in the application.\nAcceptance Criteria\nAC1 – Successful Login\nGiven a registered user is on the login page\nWhen valid username and password are entered\nThen\nThe user should be successfully authenticated.\nThe user should be redirected to the Inventory page.\nThe Inventory page should display available products.\nAC2 – Invalid Username\nGiven a user is on the login page\nWhen an invalid username and valid password are entered\nThen\nLogin should fail.\nAn appropriate error message should be displayed.\nThe user should remain on the Login page.\nAC3 – Invalid Password\nGiven a user is on the login page\nWhen a valid username and incorrect password are entered\nThen\nLogin should fail.\nAn authentication error message should be displayed.\nAC4 – Empty Username\nGiven the Login page is displayed\nWhen the username field is left blank\nAnd Login is attempted\nThen\nAn appropriate validation message should be displayed.\nAC5 – Empty Password\nGiven the Login page is displayed\nWhen the password field is empty\nAnd Login is attempted\nThen\nAn appropriate validation message should be displayed.\nAC6 – Empty Username and Password\nGiven the Login page is displayed\nWhen both username and password are empty\nAnd Login is attempted\nThen\nThe application should display a required field validation message.\nAC7 – Locked User\nGiven the user enters credentials for a locked account\nWhen Login is attempted\nThen\nAuthentication should fail.\nThe application should display an account locked message.\nThe user should not gain access.\nAC8 – Performance User\nGiven the Performance Testing user logs in\nWhen valid credentials are entered\nThen\nLogin should succeed.\nThe application may respond more slowly than standard users.\nThe Inventory page should eventually load successfully.\nAC9 – Problem User\nGiven the Problem User logs in\nWhen valid credentials are entered\nThen\nLogin should succeed.\nThe Inventory page should be displayed.\nAC10 – Error User\nGiven the Error User logs in\nWhen valid credentials are entered\nThen\nLogin should succeed.\nThe Inventory page should be displayed.\nAC11 – Visual User\nGiven the Visual User logs in\nWhen valid credentials are entered\nThen\nLogin should succeed.\nThe Inventory page should be displayed.\nAC12 – Session Security\nAfter successful authentication:\nOnly authenticated users can access protected pages.\nDirect navigation to protected pages without login should redirect users to the Login page.\nUser session should remain active until logout.\nTest Data\nUsername\n | Password\n | Expected Result\n | \nstandard_user\n | secret_sauce\n | Successful Login\n | \nlocked_out_user\n | secret_sauce\n | Login should fail with locked user message\n | \nproblem_user\n | secret_sauce\n | Successful Login\n | \nperformance_glitch_user\n | secret_sauce\n | Successful Login with slower response\n | \nerror_user\n | secret_sauce\n | Successful Login\n | \nvisual_user\n | secret_sauce\n | Successful Login\n | \nDefinition of Done\nLogin functionality is implemented according to the acceptance criteria.\nAll supported user types are validated.\nAppropriate validation messages are displayed for all negative scenarios.\nUnauthorized users cannot access protected pages.\nFunctional, UI, API (if applicable), and regression tests pass.\nAccessibility and cross-browser compatibility have been verified.\nCode review is completed and merged.\nTest automation for the login flow is implemented and integrated into the CI/CD pipeline.\nThis format follows a professional Agile user story structure commonly used in Jira, Azure DevOps, and enterprise Scrum teams, making it suitable for both development and QA teams.",
+  "acceptanceCriteria" : [ {
+    "id" : "AC1",
+    "title" : "Successful Login",
+    "given" : "a registered user is on the login page",
+    "when" : "valid username and password are entered",
+    "then" : "The user should be successfully authenticated. The user should be redirected to the Inventory page. The Inventory page should display available products."
+  }, {
+    "id" : "AC2",
+    "title" : "Invalid Username",
+    "given" : "a user is on the login page",
+    "when" : "an invalid username and valid password are entered",
+    "then" : "Login should fail. An appropriate error message should be displayed. The user should remain on the Login page."
+  }, {
+    "id" : "AC3",
+    "title" : "Invalid Password",
+    "given" : "a user is on the login page",
+    "when" : "a valid username and incorrect password are entered",
+    "then" : "Login should fail. An authentication error message should be displayed."
+  }, {
+    "id" : "AC4",
+    "title" : "Empty Username",
+    "given" : "the Login page is displayed",
+    "when" : "the username field is left blank And Login is attempted",
+    "then" : "An appropriate validation message should be displayed."
+  }, {
+    "id" : "AC5",
+    "title" : "Empty Password",
+    "given" : "the Login page is displayed",
+    "when" : "the password field is empty And Login is attempted",
+    "then" : "An appropriate validation message should be displayed."
+  }, {
+    "id" : "AC6",
+    "title" : "Empty Username and Password",
+    "given" : "the Login page is displayed",
+    "when" : "both username and password are empty And Login is attempted",
+    "then" : "The application should display a required field validation message."
+  }, {
+    "id" : "AC7",
+    "title" : "Locked User",
+    "given" : "the user enters credentials for a locked account",
+    "when" : "Login is attempted",
+    "then" : "Authentication should fail. The application should display an account locked message. The user should not gain access."
+  }, {
+    "id" : "AC8",
+    "title" : "Performance User",
+    "given" : "the Performance Testing user logs in",
+    "when" : "valid credentials are entered",
+    "then" : "Login should succeed. The application may respond more slowly than standard users. The Inventory page should eventually load successfully."
+  }, {
+    "id" : "AC9",
+    "title" : "Problem User",
+    "given" : "the Problem User logs in",
+    "when" : "valid credentials are entered",
+    "then" : "Login should succeed. The Inventory page should be displayed."
+  }, {
+    "id" : "AC10",
+    "title" : "Error User",
+    "given" : "the Error User logs in",
+    "when" : "valid credentials are entered",
+    "then" : "Login should succeed. The Inventory page should be displayed."
+  }, {
+    "id" : "AC11",
+    "title" : "Visual User",
+    "given" : "the Visual User logs in",
+    "when" : "valid credentials are entered",
+    "then" : "Login should succeed. The Inventory page should be displayed."
+  }, {
+    "id" : "AC12",
+    "title" : "",
+    "given" : "",
+    "when" : "",
+    "then" : "Session Security After successful authentication: Only authenticated users can access protected pages. Direct navigation to protected pages without login should redirect users to the Login page. User session should remain active until logout."
+  } ],
+  "linkedIssues" : [ ],
+  "fetchedAt" : "2026-11-29T16:22:28.201623Z"
+}
