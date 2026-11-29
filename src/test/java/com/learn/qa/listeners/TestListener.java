@@ -23,6 +23,10 @@ import java.nio.file.Paths;
  */
 public class TestListener implements IInvokedMethodListener {
 
+    /** ITestResult attribute keys: other listeners (ResultsJsonListener) read the evidence paths from here. */
+    public static final String SCREENSHOT_ATTR = "evidence.screenshot";
+    public static final String TRACE_ATTR = "evidence.trace";
+
     private static final Path SCREENSHOTS = Paths.get("target/screenshots");
     private static final Path TRACES = Paths.get("target/traces");
 
@@ -45,6 +49,7 @@ public class TestListener implements IInvokedMethodListener {
         if (png != null) {
             Path file = write(SCREENSHOTS.resolve(name + ".png"), png);
             Allure.addAttachment("Screenshot at failure", "image/png", new ByteArrayInputStream(png), ".png");
+            result.setAttribute(SCREENSHOT_ATTR, file.toString());
             System.out.println("[TestListener] screenshot: " + file);
         }
 
@@ -56,6 +61,7 @@ public class TestListener implements IInvokedMethodListener {
             } catch (IOException e) {
                 throw new UncheckedIOException(e);
             }
+            result.setAttribute(TRACE_ATTR, trace.toString());
             System.out.println("[TestListener] trace: " + trace
                     + "  (view: mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI"
                     + " -D exec.args=\"show-trace " + trace + "\")");

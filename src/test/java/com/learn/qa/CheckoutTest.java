@@ -4,6 +4,7 @@ import com.learn.qa.base.BaseTest;
 import com.learn.qa.pages.CheckoutCompletePage;
 import com.learn.qa.pages.CheckoutOverviewPage;
 import com.learn.qa.pages.LoginPage;
+import com.learn.qa.annotations.TestCaseId;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Issue;
 import io.qameta.allure.Severity;
@@ -15,6 +16,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Feature("Checkout")
 public class CheckoutTest extends BaseTest {
 
+    @TestCaseId(story = "SCRUM-4", testCase = "TC-SCRUM-4-01")
     @Issue("SCRUM-4")
     @Severity(SeverityLevel.BLOCKER)
     @Test(groups = {"smoke"}, description = "Standard user buys two products end to end")
@@ -37,6 +39,7 @@ public class CheckoutTest extends BaseTest {
         assertThat(complete.cartBadge()).isHidden();
     }
 
+    @TestCaseId(story = "SCRUM-4", testCase = "TC-SCRUM-4-02")
     @Issue("SCRUM-4")
     @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"regression"}, description = "Checkout requires a first name")

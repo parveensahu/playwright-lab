@@ -5,6 +5,7 @@ import com.learn.qa.config.ConfigReader;
 import com.learn.qa.data.LoginData;
 import com.learn.qa.pages.InventoryPage;
 import com.learn.qa.pages.LoginPage;
+import com.learn.qa.annotations.TestCaseId;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Issue;
 import io.qameta.allure.Severity;
@@ -16,6 +17,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Feature("Login")
 public class LoginTest extends BaseTest {
 
+    @TestCaseId(story = "SCRUM-1", testCase = "TC-SCRUM-1-01")
     @Issue("SCRUM-1")
     @Severity(SeverityLevel.BLOCKER)
     @Test(groups = {"smoke"}, description = "Valid user lands on the product list")
@@ -26,6 +28,7 @@ public class LoginTest extends BaseTest {
         assertThat(inventory.items()).hasCount(6);
     }
 
+    @TestCaseId(story = "SCRUM-1", testCase = "TC-SCRUM-1-02")
     @Issue("SCRUM-1")
     @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"regression"},
