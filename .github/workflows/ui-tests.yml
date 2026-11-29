@@ -21,7 +21,9 @@ concurrency:                    # a newer push to the same branch cancels the ol
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: "latest" moves (it became 26.04, which Playwright 1.55 can't install on).
+    # When upgrading Playwright in pom.xml, check its supported OS list and bump this together.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       SUITE: ${{ inputs.suite || 'smoke.xml' }}
