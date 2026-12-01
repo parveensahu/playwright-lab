@@ -1,23 +1,23 @@
-# Graph Report - playwright-lab  (2026-11-30)
+# Graph Report - playwright-lab  (2026-12-02)
 
 ## Corpus Check
-- 93 files · ~39,180 words
+- 96 files · ~40,768 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 6, .xml 4, .properties 2)
 
 ## Summary
-- 622 nodes · 1384 edges · 45 communities (20 shown, 25 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 129 edges (avg confidence: 0.86)
+- 646 nodes · 1415 edges · 39 communities (21 shown, 18 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 137 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2dc76c0f`
+- Built from commit: `ed83acbd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - org.testng.annotations.Test
-- InspectorLab.java
+- com.microsoft.playwright.Page
 - ResultsJsonListener.java
 - FakeModel
 - JiraClient
@@ -27,18 +27,14 @@
 - score_testcases.py
 - PART A — The Playwright framework
 - VisualCheckLab.java
-- org.testng.annotations.AfterMethod
+- SauceDemo pages
 - AssertionsLab.java
 - qa-pipeline.md
 - SaveFileTool
 - Review of KAN-5: Sort products by price (round 2)
 - Review of KAN-5: Sort products by price
-- ApiTestingLab.java
-- ConfigReader
+- LoginData
 - test-designer.md
-- NetworkInterceptionLab.java
-- FramesDialogsTabsLab
-- WaitForNetworkLab.java
 - automation-engineer.md
 - coverage-reviewer.md
 - defect-logger.md
@@ -73,44 +69,40 @@
 10. `PlaywrightFactory` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `How to work` --references--> `InventoryTest`  [INFERRED]
-  .claude/agents/automation-engineer.md → src/test/java/com/learn/qa/InventoryTest.java
 - `Step 1 — Clean up the build (pom.xml)` --references--> `LoginTest`  [INFERRED]
   docs/LEARNING_GUIDE.md → src/test/java/com/learn/qa/LoginTest.java
 - `Step 4 — Browser lifecycle that is safe in parallel` --references--> `LoginTest`  [INFERRED]
   docs/LEARNING_GUIDE.md → src/test/java/com/learn/qa/LoginTest.java
+- `How to work` --references--> `InventoryTest`  [INFERRED]
+  .claude/agents/automation-engineer.md → src/test/java/com/learn/qa/InventoryTest.java
+- `performance_glitch_user` --references--> `InventoryTest`  [INFERRED]
+  knowledge-base/saucedemo-users.md → src/test/java/com/learn/qa/InventoryTest.java
 - `Step 9 — Traceability: link every test to a Jira key` --references--> `TestListener`  [INFERRED]
   docs/LEARNING_GUIDE.md → src/test/java/com/learn/qa/listeners/TestListener.java
-- `Inputs (read before writing any code)` --references--> `BaseTest`  [INFERRED]
-  .claude/agents/automation-engineer.md → src/test/java/com/learn/qa/base/BaseTest.java
 
 ## Import Cycles
 - None detected.
 
-## Communities (45 total, 25 thin omitted)
+## Communities (39 total, 18 thin omitted)
 
 ### Community 0 - "org.testng.annotations.Test"
 Cohesion: 0.09
-Nodes (11): Inputs (read before writing any code), Step 5 — Page Object Model, TestCaseId, InventoryPage, LoginPage, BaseTest, CheckoutTest, InventoryTest (+3 more)
+Nodes (12): Inputs (read before writing any code), Step 5 — Page Object Model, TestCaseId, InventoryPage, Product, LoginPage, BaseTest, CheckoutTest (+4 more)
 
-### Community 1 - "InspectorLab.java"
-Cohesion: 0.30
-Nodes (3): PlaywrightFactory, InspectorLab, StorageStateLab
-
-### Community 2 - "ResultsJsonListener.java"
-Cohesion: 0.08
-Nodes (3): Product, LoginData, SortData
+### Community 1 - "com.microsoft.playwright.Page"
+Cohesion: 0.06
+Nodes (8): Login: `/`, ConfigReader, PlaywrightFactory, FramesDialogsTabsLab, InspectorLab, NetworkInterceptionLab, StorageStateLab, WaitForNetworkLab
 
 ### Community 3 - "FakeModel"
 Cohesion: 0.07
 Nodes (19): ContentBlock, Text, ToolResult, ToolUse, FakeModel, Model, ModelResponse, StopReason (+11 more)
 
 ### Community 4 - "JiraClient"
-Cohesion: 0.08
+Cohesion: 0.11
 Nodes (7): Never, Steps, GetJiraIssueTool, JiraClient, JiraReporter, Defect, JiraReporterTest
 
 ### Community 5 - "com.microsoft.playwright.Page"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (6): BasePage, CartPage, CheckoutCompletePage, CheckoutInfoPage, CheckoutOverviewPage, UploadDownloadLab
 
 ### Community 6 - "with"
@@ -130,8 +122,16 @@ Cohesion: 0.06
 Nodes (24): Final target layout, PART A — The Playwright framework, PART B — Agentic QA workflow, PART C — Knowledge base with graphify, Playwright (Java + TestNG) + Agentic QA Workflow — Build-It-Yourself Guide, Step 10 — CI, Step 11 — Agent concepts (read before building), Step 12 — Architecture of the pipeline (+16 more)
 
 ### Community 10 - "VisualCheckLab.java"
-Cohesion: 0.25
+Cohesion: 0.21
 Nodes (3): ImageDiff, Result, VisualCheckLab
+
+### Community 11 - "SauceDemo pages"
+Cohesion: 0.09
+Nodes (20): knowledge-base/, Rules for keeping it trustworthy, What belongs here (and what does not), Cart: `/cart.html`, Checkout, complete: `/checkout-complete.html`, Checkout, overview: `/checkout-step-two.html`, Checkout, your information: `/checkout-step-one.html`, Header (every logged-in page) (+12 more)
+
+### Community 12 - "AssertionsLab.java"
+Cohesion: 0.18
+Nodes (3): ActionsLab, AssertionsLab, FirstScript
 
 ### Community 13 - "qa-pipeline.md"
 Cohesion: 0.20
@@ -171,23 +171,23 @@ Nodes (3): Input, Never, What to do
 
 ## Knowledge Gaps
 - **5 isolated node(s):** `END_TURN`, `TOOL_USE`, `ASSISTANT`, `USER`, `com.learn.qa:playwright-lab`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 194 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 206 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `PART A — The Playwright framework` connect `PART A — The Playwright framework` to `org.testng.annotations.Test`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **What connects `END_TURN`, `TOOL_USE`, `ASSISTANT` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `org.testng.annotations.Test` be split into smaller, more focused modules?**
-  _Cohesion score 0.08842105263157894 - nodes in this community are weakly interconnected._
-- **Why does `BaseTest` connect `org.testng.annotations.Test` to `ResultsJsonListener`, `PART A — The Playwright framework`, `VisualCheckLab.java`, `org.testng.annotations.AfterMethod`, `UploadDownloadLab.java`, `ConfigReader`?**
+  _Cohesion score 0.08646616541353383 - nodes in this community are weakly interconnected._
+- **Why does `BaseTest` connect `org.testng.annotations.Test` to `com.microsoft.playwright.Page`, `ResultsJsonListener.java`, `ResultsJsonListener`, `PART A — The Playwright framework`, `VisualCheckLab.java`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
+- **Should `com.microsoft.playwright.Page` be split into smaller, more focused modules?**
+  _Cohesion score 0.05515832482124617 - nodes in this community are weakly interconnected._
+- **Why does `ResultsJsonListener` connect `ResultsJsonListener` to `org.testng.annotations.Test`, `com.microsoft.playwright.Page`, `ResultsJsonListener.java`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `ResultsJsonListener.java` be split into smaller, more focused modules?**
-  _Cohesion score 0.07539118065433854 - nodes in this community are weakly interconnected._
-- **Why does `ResultsJsonListener` connect `ResultsJsonListener` to `org.testng.annotations.Test`, `ResultsJsonListener.java`, `ConfigReader`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
-- **Should `FakeModel` be split into smaller, more focused modules?**
-  _Cohesion score 0.07130333138515488 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.059887005649717516 - nodes in this community are weakly interconnected._

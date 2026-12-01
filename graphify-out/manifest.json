@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   ".claude/agents/defect-logger.md": {
-    "mtime": 1795982022.746608,
-    "seen": 1795982039.789906,
-    "ast_hash": "7ed9fa2b273430408ed5867454c418e1",
+    "mtime": 1796155064.7867904,
+    "seen": 1796155072.2590652,
+    "ast_hash": "48390f10d6e3182d3a73ed846dd8134b",
     "semantic_hash": ""
   },
   ".claude/agents/jira-reporter.md": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   ".claude/agents/test-designer.md": {
-    "mtime": 1795981666.4104397,
-    "seen": 1795981925.615268,
-    "ast_hash": "8b2a451920545768efcde7911ff0c535",
+    "mtime": 1796155056.9258366,
+    "seen": 1796155072.259068,
+    "ast_hash": "10e9bd950fbe58900ad195601aab8a33",
     "semantic_hash": ""
   },
   ".claude/agents/test-executor.md": {
@@ -561,6 +561,24 @@
     "mtime": 1795909317.9099672,
     "seen": 1795981925.6152818,
     "ast_hash": "407c8ada2fbf647bf8ef5ed4f15bb77c",
+    "semantic_hash": ""
+  },
+  "knowledge-base/README.md": {
+    "mtime": 1796060911.076666,
+    "seen": 1796155072.259084,
+    "ast_hash": "a63a10c35222a0045d8438b312829b07",
+    "semantic_hash": ""
+  },
+  "knowledge-base/saucedemo-pages.md": {
+    "mtime": 1796061201.5843456,
+    "seen": 1796155072.259085,
+    "ast_hash": "f8144efa42a43d8517c23a0c5ef7bd11",
+    "semantic_hash": ""
+  },
+  "knowledge-base/saucedemo-users.md": {
+    "mtime": 1796155043.508669,
+    "seen": 1796155072.2590861,
+    "ast_hash": "75b93d539f6144cad125dffaa41e702c",
     "semantic_hash": ""
   }
 }

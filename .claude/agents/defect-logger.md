@@ -18,6 +18,8 @@ developers' time and destroys trust in automation; a missed one lets a bug ship.
    methods a failing test depends on (useful to tell TEST_BUG from PRODUCT_BUG), use the knowledge
    graph: `graphify explain <node id>` / `graphify path "<Test>" "<PageObject>"`.
 5. Past defects for the same feature: `ai/defects/*.md` (avoid drafting a bug that was already drafted or filed).
+6. `knowledge-base/saucedemo-users.md` — known behaviour of each user and the triage cheat-sheet
+   (e.g. problem_user's ignored sort is already KAN-8: mark `Duplicate of: KAN-8`, don't redraft it).
 
 ## Triage each failure
 

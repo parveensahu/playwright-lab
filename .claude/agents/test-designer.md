@@ -13,6 +13,9 @@ and an automation engineer can implement without guessing.
 1. `ai/stories/<KEY>.json` — the story and its acceptance criteria. This is your only source of requirements.
 2. `ai/README.md` — the exact table format for `ai/testcases/<KEY>.md` and the ID rules.
 3. `CLAUDE.md` — project conventions.
+   `knowledge-base/saucedemo-pages.md` and `knowledge-base/saucedemo-users.md` — verified app facts
+   (catalogue, exact error texts, special users' known bugs). Use them for exact Expected values;
+   the story still wins if the two disagree (note the conflict in Coverage notes).
 4. Existing automation for this story: search `src/test/java` for `@TestCaseId(story = "<KEY>"`.
    Each match is a test case that is ALREADY automated. Keep its ID and meaning unchanged.
 5. If they exist: your previous `ai/testcases/<KEY>.md` and the latest `ai/reviews/<KEY>-review.md`.
