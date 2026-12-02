@@ -87,7 +87,9 @@ Sections, in this order:
 
 An unchanged copy of `target/results/results.json` (schemaVersion 1), written by
 `ResultsJsonListener`. Fields: `story`, `testCase`, `method`, `dataRow`, `status`, `durationMs`,
-`errorType`, `error`, `screenshot`, `trace`. See `src/test/java/com/learn/qa/listeners/ResultsJsonListener.java`.
+`errorType`, `error`, `screenshot`, `trace`, `attempts` (1 = no retry) and `flaky` (true when the
+test failed and then passed on a retry: a PASSED status with `flaky: true` is NOT a clean pass).
+`summary.flaky` counts them. See `src/test/java/com/learn/qa/listeners/ResultsJsonListener.java`.
 
 ### `defects/<KEY>-defects.md` (Defect Logger)
 

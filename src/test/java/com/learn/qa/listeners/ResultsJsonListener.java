@@ -18,7 +18,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,14 +43,20 @@ public class ResultsJsonListener implements ISuiteListener {
     public void onFinish(ISuite suite) {
         // TestNG has already collected every result (thread-safely, even in parallel runs),
         // so we read them once here instead of maintaining our own shared list.
-        List<Map<String, Object>> results = new ArrayList<>();
+        List<ITestResult> all = new ArrayList<>();
         for (ISuiteResult suiteResult : suite.getResults().values()) {
             ITestContext ctx = suiteResult.getTestContext();
             Stream.of(ctx.getPassedTests(), ctx.getFailedTests(), ctx.getSkippedTests())
-                  .flatMap(map -> map.getAllResults().stream())
-                  .map(ResultsJsonListener::toEntry)
-                  .forEach(results::add);
+                  .forEach(map -> all.addAll(map.getAllResults()));
         }
+        // RetryAnalyzer: every attempt that was retried is stored by TestNG as SKIPPED with wasRetried().
+        // Count them per test + data row, and report only the final attempt (with its attempt count).
+        Map<String, Integer> retried = new HashMap<>();
+        all.stream().filter(ITestResult::wasRetried).forEach(r -> retried.merge(key(r), 1, Integer::sum));
+        List<Map<String, Object>> results = new ArrayList<>();
+        all.stream().filter(r -> !r.wasRetried())
+           .map(r -> toEntry(r, 1 + retried.getOrDefault(key(r), 0)))
+           .forEach(results::add);
         results.sort(Comparator.comparing((Map<String, Object> e) -> (String) e.get("method"))
                                .thenComparing(e -> String.valueOf(e.get("dataRow"))));
 
@@ -65,7 +73,12 @@ public class ResultsJsonListener implements ISuiteListener {
         System.out.println("[ResultsJsonListener] " + results.size() + " results -> " + OUTPUT.toAbsolutePath());
     }
 
-    private static Map<String, Object> toEntry(ITestResult r) {
+    /** Identifies one test + data row across its retry attempts. */
+    private static String key(ITestResult r) {
+        return r.getMethod().getQualifiedName() + Arrays.deepToString(r.getParameters());
+    }
+
+    private static Map<String, Object> toEntry(ITestResult r, int attempts) {
         Method method = r.getMethod().getConstructorOrMethod().getMethod();
         TestCaseId ids = method.getAnnotation(TestCaseId.class);   // null if the test isn't traced yet
         Throwable error = r.getThrowable();
@@ -83,6 +96,8 @@ public class ResultsJsonListener implements ISuiteListener {
         e.put("error", error == null ? null : shorten(error.getMessage()));
         e.put("screenshot", r.getAttribute(TestListener.SCREENSHOT_ATTR));   // set by TestListener on failure
         e.put("trace", r.getAttribute(TestListener.TRACE_ATTR));
+        e.put("attempts", attempts);                               // 1 = no retry (RetryAnalyzer)
+        e.put("flaky", attempts > 1 && r.getStatus() == ITestResult.SUCCESS);   // failed, then passed
         return e;
     }
 
@@ -92,7 +107,8 @@ public class ResultsJsonListener implements ISuiteListener {
         for (String st : List.of("PASSED", "FAILED", "SKIPPED")) {
             s.put(st.toLowerCase(), results.stream().filter(e -> st.equals(e.get("status"))).count());
         }
-        s.put("untraced", results.stream().filter(e -> e.get("story") == null).count());
+        s.put("flaky", results.stream().filter(e -> Boolean.TRUE.equals(e.get("flaky"))).count());
+        s.put("untraced",results.stream().filter(e -> e.get("story") == null).count());
         return s;
     }
 

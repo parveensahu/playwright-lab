@@ -2,6 +2,10 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Full Suite">
   <!-- <parameter name="browser" value="chromium"/> -->
+  <listeners>
+    <!-- annotation transformers can't go in @Listeners: they run before test classes are loaded -->
+    <listener class-name="com.learn.qa.listeners.RetryTransformer"/>
+  </listeners>
   <test name="UI Tests">
   <groups>
   <define name="all">

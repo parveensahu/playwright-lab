@@ -2,6 +2,9 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Smoke Suite">
     <!-- <parameter name="browser" value="chromium"/> -->
+        <listeners>
+            <listener class-name="com.learn.qa.listeners.RetryTransformer"/>
+        </listeners>
         <test name="UI Tests">
             <groups>
                 <run>
