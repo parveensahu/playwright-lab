@@ -33,3 +33,6 @@ graphify-out/.graphify_*
 
 # Python bytecode
 __pycache__/
+
+# Playwright MCP browser snapshots (scratch output)
+.playwright-mcp/

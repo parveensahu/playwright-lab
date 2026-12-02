@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "ai/stories/KAN-6.json": {
-    "mtime": 1795975662.0294447,
-    "seen": 1795981925.615226,
-    "ast_hash": "d7f8d84ef4a88609f67dac7acad9f415",
+    "mtime": 1796155325.8553655,
+    "seen": 1796156797.7001631,
+    "ast_hash": "37653aba7cdc1607d51e237add34d45f",
     "semantic_hash": ""
   },
   "ai/stories/KAN-7.json": {
@@ -216,15 +216,15 @@
     "semantic_hash": ""
   },
   "src/main/java/com/learn/qa/pages/BasePage.java": {
-    "mtime": 1795907893.6400037,
-    "seen": 1795981925.615241,
-    "ast_hash": "7888624e779ee57489d4f9894d2146e5",
+    "mtime": 1796156549.2991662,
+    "seen": 1796156797.700181,
+    "ast_hash": "d896419983cd65c3ec87e638197bf089",
     "semantic_hash": ""
   },
   "src/main/java/com/learn/qa/pages/CartPage.java": {
-    "mtime": 1795907896.6585069,
-    "seen": 1795981925.615241,
-    "ast_hash": "a23ac4c0f8aa90941c55c5d95f03a135",
+    "mtime": 1796156547.0974355,
+    "seen": 1796156797.700182,
+    "ast_hash": "5f41f42bc69099b6bd554246279d372d",
     "semantic_hash": ""
   },
   "src/main/java/com/learn/qa/pages/CheckoutCompletePage.java": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/learn/qa/pages/InventoryPage.java": {
-    "mtime": 1795972619.6358767,
-    "seen": 1795981925.6152442,
-    "ast_hash": "bd2f6e4005818716485ec356249f4513",
+    "mtime": 1796156545.042961,
+    "seen": 1796156797.700186,
+    "ast_hash": "f7726ef72ac0dbe8c37ff47477ca0359",
     "semantic_hash": ""
   },
   "src/main/java/com/learn/qa/pages/LoginPage.java": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "src/test/java/com/learn/qa/InventoryTest.java": {
-    "mtime": 1795972679.4024425,
-    "seen": 1795981925.615246,
-    "ast_hash": "27540f38d4aab19efaee47f4a830238c",
+    "mtime": 1796156567.2627754,
+    "seen": 1796156797.70019,
+    "ast_hash": "1e3217392687ba420b31e899e4990e4c",
     "semantic_hash": ""
   },
   "src/test/java/com/learn/qa/LoginTest.java": {
@@ -579,6 +579,96 @@
     "mtime": 1796155043.508669,
     "seen": 1796155072.2590861,
     "ast_hash": "75b93d539f6144cad125dffaa41e702c",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-09-17-388Z.yml": {
+    "mtime": 1796155757.3893843,
+    "seen": 1796156797.7001522,
+    "ast_hash": "7a7cc4e2608fd8faef98e2d0855a1040",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-09-47-162Z.yml": {
+    "mtime": 1796155787.1650877,
+    "seen": 1796156797.700153,
+    "ast_hash": "9e2513396b294c995d84a216b39bcd37",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-09-51-540Z.yml": {
+    "mtime": 1796155791.5428548,
+    "seen": 1796156797.700154,
+    "ast_hash": "9e2513396b294c995d84a216b39bcd37",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-10-06-586Z.yml": {
+    "mtime": 1796155806.5881894,
+    "seen": 1796156797.700154,
+    "ast_hash": "9e2513396b294c995d84a216b39bcd37",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-10-28-999Z.yml": {
+    "mtime": 1796155829.000501,
+    "seen": 1796156797.7001548,
+    "ast_hash": "af2463b1db8f3e16e48ff1c4849fad0b",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-10-30-973Z.yml": {
+    "mtime": 1796155830.9753847,
+    "seen": 1796156797.700156,
+    "ast_hash": "5a41eb656429e695a32ed893afb28389",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-11-03-984Z.yml": {
+    "mtime": 1796155863.986549,
+    "seen": 1796156797.700157,
+    "ast_hash": "5a41eb656429e695a32ed893afb28389",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-11-09-073Z.yml": {
+    "mtime": 1796155869.0747204,
+    "seen": 1796156797.700157,
+    "ast_hash": "43a36dbdf29da89d23915935770c23aa",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-12-01T20-11-14-316Z.yml": {
+    "mtime": 1796155874.3178105,
+    "seen": 1796156797.7001579,
+    "ast_hash": "a3bb6cadeaf5e5f0182ceb08b6dcf64c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/learn/qa/pages/ProductDetailPage.java": {
+    "mtime": 1796156543.0125751,
+    "seen": 1796156797.700188,
+    "ast_hash": "f7b56da9f10039828dec988a2c345040",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/learn/qa/data/CartBadgeData.java": {
+    "mtime": 1796156078.8830795,
+    "seen": 1796156797.7001941,
+    "ast_hash": "4e4a617e1f4f7030fda7930127194678",
+    "semantic_hash": ""
+  },
+  "ai/reviews/KAN-6-review-round1.md": {
+    "mtime": 1796155438.39066,
+    "seen": 1796156797.7002308,
+    "ast_hash": "e5df14d430bdb7b005ae691aad5efe92",
+    "semantic_hash": ""
+  },
+  "ai/reviews/KAN-6-review.md": {
+    "mtime": 1796155684.0805547,
+    "seen": 1796156797.700232,
+    "ast_hash": "2fc098f0d3545967aa447031bdd44b3e",
+    "semantic_hash": ""
+  },
+  "ai/testcases/KAN-6.md": {
+    "mtime": 1796155597.4401245,
+    "seen": 1796156797.700233,
+    "ast_hash": "d5f4089a7284d3f2dedf4c37257e3b5a",
+    "semantic_hash": ""
+  },
+  "ai/defects/KAN-6-defects.md": {
+    "mtime": 1796204118.1629856,
+    "seen": 1796204129.328156,
+    "ast_hash": "b21968df1f1334820658213586b6fd11",
     "semantic_hash": ""
   }
 }

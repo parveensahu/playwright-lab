@@ -41,10 +41,47 @@ public class InventoryPage extends BasePage {
 
     /** Clicks "Add to cart" on the card whose text contains productName. Stays on this page. */
     public InventoryPage addToCart(String productName) {
-        items.filter(new Locator.FilterOptions().setHasText(productName))
+        card(productName)
              .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Add to cart"))
              .click();
         return this;
+    }
+
+    /** Clicks "Remove" on the card whose text contains productName. Stays on this page. */
+    public InventoryPage removeFromCart(String productName) {
+        card(productName)
+             .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Remove"))
+             .click();
+        return this;
+    }
+
+    /**
+     * The card's cart button, whichever label it has now ("Add to cart" or "Remove").
+     * A Locator, so tests can assert its text and that there is exactly one.
+     * (Each card also has two "View details for ..." buttons, hence the exact-label pattern.)
+     */
+    public Locator cartButton(String productName) {
+        return card(productName).getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName(CART_BUTTON_LABEL));
+    }
+
+    /** Clicks the product name on its card and returns the detail page (/inventory-item.html?id=N). */
+    public ProductDetailPage openDetails(String productName) {
+        card(productName).getByTestId("inventory-item-name").click();
+        return new ProductDetailPage(page).waitForLoad();
+    }
+
+    /**
+     * Waits until the products page has rendered (the sort dropdown exists only here). Use after
+     * navigating back to it, e.g. browser Back: the cart page also has "inventory-item" elements.
+     */
+    public InventoryPage waitForLoad() {
+        sortDropdown.waitFor();
+        return this;
+    }
+
+    private Locator card(String productName) {
+        return items.filter(new Locator.FilterOptions().setHasText(productName));
     }
 
     /**
